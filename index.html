@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gina's Hair Boutique | Talbot Green</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cream:       #F7F0E8;
+      --cream-dark:  #EDE3D6;
+      --cream-mid:   #E5D8C8;
+      --mauve:       #9B7A6E;
+      --mauve-light: #C4A090;
+      --mauve-dark:  #7A5C52;
+      --brown:       #2A1F1A;
+      --brown-mid:   #4A3830;
+      --brown-light: #6B4E44;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      background: var(--cream);
+      color: var(--brown);
+      overflow-x: hidden;
+    }
+
+    /* Grain overlay */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.35;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+    }
+
+    /* ── NAVIGATION ── */
+    #nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem 2.5rem;
+      background: rgba(247, 240, 232, 0.9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(155, 122, 110, 0.12);
+      transition: box-shadow 0.3s ease;
+    }
+
+    #nav.scrolled {
+      box-shadow: 0 4px 24px rgba(42, 31, 26, 0.07), 0 1px 6px rgba(42, 31, 26, 0.04);
+    }
+
+    .nav-ig {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: var(--mauve-dark);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      font-weight: 400;
+      transition: color 0.2s ease;
+    }
+    .nav-ig:hover { color: var(--mauve); }
+
+    .nav-wordmark {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: 1.05rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--brown);
+      text-decoration: none;
+    }
+
+    .nav-book {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--cream);
+      background: var(--mauve);
+      padding: 0.65rem 1.5rem;
+      text-decoration: none;
+      transition: background 0.25s ease, transform 0.18s ease;
+    }
+    .nav-book:hover { background: var(--mauve-dark); transform: translateY(-1px); }
+    .nav-book:active { transform: none; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(ellipse 120% 90% at 50% 0%, #3D2A24, #1E1410 70%);
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('brand_assets/hero-hair.jpg') center/cover no-repeat;
+      opacity: 0.45;
+      transform: scale(1.04);
+    }
+
+    /* Layered gradient overlays */
+    .hero-overlay-1 {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 20% 30%, rgba(155,122,110,0.22), transparent 60%),
+        radial-gradient(ellipse 50% 40% at 80% 70%, rgba(196,160,144,0.1), transparent 55%);
+    }
+    .hero-overlay-2 {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(42,31,26,0) 50%, rgba(42,31,26,0.6) 100%);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-label {
+      font-size: 0.6rem;
+      font-weight: 400;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--mauve-light);
+      margin-bottom: 2rem;
+    }
+
+    /* Logo SVG badge */
+    .logo-badge { width: 140px; height: 140px; margin-bottom: 2rem; }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.8rem, 9vw, 7rem);
+      font-weight: 300;
+      line-height: 1.0;
+      color: var(--cream);
+      letter-spacing: -0.015em;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-title em { font-style: italic; font-weight: 300; }
+
+    .hero-rule {
+      width: 36px; height: 1px;
+      background: var(--mauve-light);
+      margin: 0 auto 1.25rem;
+    }
+
+    .hero-tagline {
+      font-size: 0.68rem;
+      font-weight: 300;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: rgba(247, 240, 232, 0.6);
+      margin-bottom: 2.75rem;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--cream);
+      border: 1px solid rgba(196, 160, 144, 0.5);
+      padding: 1rem 2.75rem;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--mauve);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 0;
+    }
+
+    .btn-primary span { position: relative; z-index: 1; }
+
+    .btn-primary:hover::before { transform: scaleX(1); }
+    .btn-primary:hover { border-color: var(--mauve); transform: translateY(-2px); }
+    .btn-primary:active { transform: none; }
+
+    /* Scroll cue */
+    .scroll-cue {
+      position: absolute;
+      bottom: 2rem; left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .scroll-cue span {
+      font-size: 0.55rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(247,240,232,0.35);
+    }
+    .scroll-line {
+      width: 1px; height: 44px;
+      background: linear-gradient(to bottom, rgba(196,160,144,0), rgba(196,160,144,0.55));
+      animation: lineSlide 1.8s ease-in-out infinite;
+    }
+    @keyframes lineSlide {
+      0%, 100% { opacity: 0.3; transform: scaleY(0.6) translateY(-8px); }
+      60% { opacity: 1; transform: scaleY(1) translateY(0); }
+    }
+
+    /* ── INTRO STRIP ── */
+    .intro-strip {
+      background: var(--mauve);
+      padding: 1.25rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .intro-strip-item {
+      font-size: 0.6rem;
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(247,240,232,0.8);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .intro-strip-dot {
+      width: 3px; height: 3px;
+      border-radius: 50%;
+      background: rgba(247,240,232,0.4);
+    }
+
+    /* ── SECTION COMMON ── */
+    .sec-label {
+      font-size: 0.58rem;
+      font-weight: 400;
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      color: var(--mauve);
+      margin-bottom: 0.6rem;
+    }
+
+    .sec-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+      font-weight: 300;
+      line-height: 1.12;
+      color: var(--brown);
+      letter-spacing: -0.02em;
+    }
+
+    .sec-title em { font-style: italic; }
+
+    /* ── SERVICES ── */
+    #services {
+      padding: 7rem 2.5rem;
+      background: var(--cream);
+    }
+
+    .services-head { text-align: center; margin-bottom: 4rem; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .svc-card {
+      padding: 2.5rem 2rem;
+      border: 1px solid rgba(155, 122, 110, 0.18);
+      background: var(--cream);
+      cursor: default;
+      transition: border-color 0.3s ease, transform 0.3s cubic-bezier(0.16,1,0.3,1), box-shadow 0.3s ease;
+    }
+
+    .svc-card:hover {
+      border-color: rgba(155, 122, 110, 0.55);
+      transform: translateY(-5px);
+      box-shadow:
+        0 16px 48px rgba(155, 122, 110, 0.1),
+        0 4px 12px rgba(155, 122, 110, 0.07);
+    }
+
+    .svc-line {
+      width: 28px; height: 1px;
+      background: var(--mauve);
+      margin-bottom: 1.5rem;
+      transition: width 0.3s ease;
+    }
+    .svc-card:hover .svc-line { width: 44px; }
+
+    .svc-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 400;
+      color: var(--brown);
+      margin-bottom: 0.8rem;
+      line-height: 1.2;
+    }
+
+    .svc-desc {
+      font-size: 0.82rem;
+      line-height: 1.85;
+      color: var(--brown-mid);
+      font-weight: 300;
+    }
+
+    .svc-link {
+      display: inline-block;
+      margin-top: 1.25rem;
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--mauve);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(155, 122, 110, 0.35);
+      padding-bottom: 0.15rem;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .svc-link:hover { color: var(--mauve-dark); border-color: var(--mauve-dark); }
+
+    /* ── ABOUT ── */
+    #about {
+      padding: 7rem 2.5rem;
+      background: var(--cream-dark);
+    }
+
+    .about-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-img-wrap {
+      position: relative;
+    }
+
+    .about-img-frame {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .about-img-frame img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .about-img-frame:hover img { transform: scale(1.03); }
+
+    .about-img-frame::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(155,122,110,0.05), rgba(42,31,26,0.25));
+    }
+
+    .about-corner {
+      position: absolute;
+      bottom: -1.75rem; right: -1.75rem;
+      width: 58%; height: 55%;
+      border: 1px solid rgba(155,122,110,0.28);
+      z-index: -1;
+    }
+
+    .about-text { }
+
+    .about-rule {
+      width: 28px; height: 1px;
+      background: var(--mauve);
+      margin: 1.5rem 0 1.75rem;
+    }
+
+    .about-body {
+      font-size: 0.9rem;
+      line-height: 1.9;
+      color: var(--brown-mid);
+      margin-bottom: 1.25rem;
+      font-weight: 300;
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--mauve-dark);
+      text-decoration: none;
+      border-bottom: 1px solid var(--mauve);
+      padding-bottom: 0.2rem;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .text-link:hover { color: var(--mauve); border-color: var(--mauve-light); }
+
+    /* ── GALLERY ── */
+    #gallery {
+      padding: 7rem 2.5rem;
+      background: var(--cream);
+    }
+
+    .gallery-head {
+      max-width: 1200px;
+      margin: 0 auto 3.5rem;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .gallery-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: 380px 280px;
+      gap: 10px;
+    }
+
+    .g-item {
+      position: relative;
+      overflow: hidden;
+      background: var(--cream-dark);
+    }
+
+    .g-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.65s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      filter: saturate(0.88);
+    }
+
+    .g-item:hover img {
+      transform: scale(1.05);
+      filter: saturate(1.05);
+    }
+
+    .g-item::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(42,31,26,0.45) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .g-item:hover::after { opacity: 1; }
+
+    .g-tall { grid-row: span 2; }
+
+    /* ── KERASILK ── */
+    #kerasilk {
+      background: var(--brown);
+      padding: 7rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #kerasilk::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 55%; height: 100%;
+      background: radial-gradient(ellipse at top right, rgba(155,122,110,0.14), transparent 60%);
+      pointer-events: none;
+    }
+
+    #kerasilk::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 40%; height: 40%;
+      background: radial-gradient(ellipse at bottom left, rgba(196,160,144,0.07), transparent 60%);
+      pointer-events: none;
+    }
+
+    .kerasilk-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .kerasilk-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 6vw, 4.5rem);
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1.0;
+      letter-spacing: -0.025em;
+      margin-bottom: 1.5rem;
+    }
+    .kerasilk-title em { font-style: italic; }
+
+    .kerasilk-body {
+      font-size: 0.88rem;
+      line-height: 1.9;
+      color: rgba(247, 240, 232, 0.6);
+      margin-bottom: 1.25rem;
+      font-weight: 300;
+    }
+
+    .kerasilk-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin: 2rem 0 2.75rem;
+    }
+
+    .ks-stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .ks-stat-label {
+      font-size: 0.58rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(247,240,232,0.4);
+    }
+
+    .ks-divider {
+      width: 1px;
+      background: rgba(247,240,232,0.08);
+      align-self: stretch;
+    }
+
+    .btn-outline-light {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--cream);
+      border: 1px solid rgba(196,160,144,0.45);
+      padding: 0.95rem 2.25rem;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .btn-outline-light::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: rgba(155,122,110,0.25);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s cubic-bezier(0.16,1,0.3,1);
+    }
+
+    .btn-outline-light span { position: relative; z-index: 1; }
+    .btn-outline-light:hover::before { transform: scaleX(1); }
+    .btn-outline-light:hover { border-color: var(--mauve-light); transform: translateY(-2px); }
+    .btn-outline-light:active { transform: none; }
+
+    .kerasilk-img-wrap {
+      position: relative;
+    }
+
+    .kerasilk-img-frame {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .kerasilk-img-frame img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: saturate(0.7) brightness(0.85);
+    }
+
+    .kerasilk-img-frame::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(42,31,26,0.1), rgba(155,122,110,0.15));
+    }
+
+    .ks-float-tag {
+      position: absolute;
+      bottom: 2.5rem; left: -2.25rem;
+      background: var(--mauve);
+      padding: 1.25rem 1.75rem;
+      z-index: 2;
+    }
+
+    .ks-float-tag p:first-child {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem;
+      font-style: italic;
+      color: var(--cream);
+      margin-bottom: 0.3rem;
+    }
+
+    .ks-float-tag p:last-child {
+      font-size: 0.58rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(247,240,232,0.65);
+    }
+
+    /* ── INSTAGRAM ── */
+    #instagram {
+      padding: 7rem 2.5rem;
+      background: var(--cream-dark);
+    }
+
+    .ig-head {
+      text-align: center;
+      margin-bottom: 3rem;
+      max-width: 1100px;
+      margin: 0 auto 3rem;
+    }
+
+    .ig-handle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--brown);
+      text-decoration: none;
+      transition: color 0.2s ease;
+      margin-top: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+    .ig-handle:hover { color: var(--mauve); }
+
+    .ig-follow-sub {
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--mauve);
+    }
+
+    .ig-grid {
+      max-width: 1100px;
+      margin: 2.5rem auto 2rem;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+    }
+
+    .ig-cell {
+      aspect-ratio: 1;
+      overflow: hidden;
+      position: relative;
+      display: block;
+      background: var(--cream-mid);
+      text-decoration: none;
+    }
+
+    .ig-cell img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: saturate(0.85);
+      transition: transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94), filter 0.3s ease;
+    }
+
+    .ig-cell:hover img {
+      transform: scale(1.08);
+      filter: saturate(1.1);
+    }
+
+    .ig-hover {
+      position: absolute; inset: 0;
+      background: rgba(155, 122, 110, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .ig-cell:hover .ig-hover { opacity: 1; }
+
+    .ig-cta {
+      text-align: center;
+      margin-top: 2.5rem;
+    }
+
+    .btn-ig {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--cream);
+      background: var(--mauve);
+      padding: 0.95rem 2.25rem;
+      text-decoration: none;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+    .btn-ig:hover { background: var(--mauve-dark); transform: translateY(-2px); }
+    .btn-ig:active { transform: none; }
+
+    /* ── CONSULTATION BANNER ── */
+    .consult-banner {
+      background: var(--cream);
+      border-top: 1px solid rgba(155,122,110,0.12);
+      border-bottom: 1px solid rgba(155,122,110,0.12);
+      padding: 4.5rem 2.5rem;
+      text-align: center;
+    }
+
+    .consult-banner .sec-title { margin-bottom: 0.75rem; }
+
+    .consult-banner p {
+      font-size: 0.88rem;
+      line-height: 1.85;
+      color: var(--brown-mid);
+      max-width: 480px;
+      margin: 0 auto 2.25rem;
+    }
+
+    .btn-dark {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--cream);
+      background: var(--brown);
+      padding: 1rem 2.75rem;
+      text-decoration: none;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+    .btn-dark:hover { background: var(--brown-mid); transform: translateY(-2px); }
+    .btn-dark:active { transform: none; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--brown);
+      padding: 5rem 2.5rem 2rem;
+    }
+
+    .footer-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 3.5rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(247,240,232,0.08);
+      margin-bottom: 2rem;
+    }
+
+    .footer-brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      color: var(--cream);
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .footer-brand-est {
+      font-size: 0.58rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--mauve-light);
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-body {
+      font-size: 0.82rem;
+      line-height: 1.85;
+      color: rgba(247,240,232,0.48);
+      font-weight: 300;
+      max-width: 260px;
+    }
+
+    .footer-col-label {
+      font-size: 0.58rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--mauve-light);
+      margin-bottom: 1.1rem;
+    }
+
+    .footer-col-body {
+      font-size: 0.85rem;
+      line-height: 1.85;
+      color: rgba(247,240,232,0.52);
+      font-weight: 300;
+    }
+
+    .footer-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      color: rgba(247,240,232,0.52);
+      text-decoration: none;
+      transition: color 0.2s ease;
+      margin-top: 0.35rem;
+    }
+    .footer-link:hover { color: var(--mauve-light); }
+
+    .footer-book-btn {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--cream);
+      border: 1px solid rgba(196,160,144,0.35);
+      padding: 0.75rem 1.5rem;
+      text-decoration: none;
+      margin-top: 1.5rem;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+    .footer-book-btn:hover {
+      background: rgba(155,122,110,0.2);
+      border-color: var(--mauve-light);
+    }
+
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-copy {
+      font-size: 0.68rem;
+      color: rgba(247,240,232,0.25);
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 1.75rem;
+    }
+
+    .footer-social-link {
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      color: rgba(247,240,232,0.35);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .footer-social-link:hover { color: var(--mauve-light); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    .au {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+
+    .au.in {
+      animation: fadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .about-inner,
+      .kerasilk-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .about-corner { display: none; }
+      .ks-float-tag { left: 1rem; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .g-tall { grid-row: span 1; }
+      .ig-grid { grid-template-columns: repeat(3, 1fr); }
+      .footer-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+
+    @media (max-width: 600px) {
+      #nav { padding: 1rem 1.25rem; }
+      .nav-wordmark { font-size: 0.85rem; letter-spacing: 0.15em; }
+      .ig-grid { grid-template-columns: repeat(2, 1fr); }
+      .kerasilk-stats { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav id="nav">
+  <a href="https://www.instagram.com/ginashairboutique/" target="_blank" rel="noopener" class="nav-ig">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="2" width="20" height="20" rx="5"/>
+      <circle cx="12" cy="12" r="4"/>
+      <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/>
+    </svg>
+    @ginashairboutique
+  </a>
+
+  <a href="#" class="nav-wordmark">Gina's Hair Boutique</a>
+
+  <a href="https://bookings.gettimely.com/ginashairboutique/bb/book" target="_blank" rel="noopener" class="nav-book">
+    Book Now
+  </a>
+</nav>
+
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay-1"></div>
+  <div class="hero-overlay-2"></div>
+
+  <div class="hero-inner">
+    <p class="hero-label">Est. 2018 &nbsp;·&nbsp; Talbot Green, Wales</p>
+
+    <!-- Logo badge SVG -->
+    <svg class="logo-badge" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" fill="none">
+      <circle cx="100" cy="100" r="94" stroke="#C4A090" stroke-width="0.9"/>
+      <circle cx="100" cy="100" r="86" stroke="#C4A090" stroke-width="0.45"/>
+
+      <!-- Top arc: GINA'S HAIR -->
+      <path id="arcTop" d="M 24,100 A 76,76 0 0,1 176,100"/>
+      <text font-family="'Cormorant Garamond', Georgia, serif" font-size="12.5" fill="#C4A090" letter-spacing="3.5">
+        <textPath href="#arcTop" startOffset="7%">GINA'S HAIR</textPath>
+      </text>
+
+      <!-- Bottom arc: BOUTIQUE -->
+      <path id="arcBot" d="M 24,100 A 76,76 0 0,0 176,100"/>
+      <text font-family="'Cormorant Garamond', Georgia, serif" font-size="12.5" fill="#C4A090" letter-spacing="5.5">
+        <textPath href="#arcBot" startOffset="11%">BOUTIQUE</textPath>
+      </text>
+
+      <!-- Side rules + text -->
+      <line x1="30" y1="100" x2="60" y2="100" stroke="#C4A090" stroke-width="0.7"/>
+      <line x1="140" y1="100" x2="170" y2="100" stroke="#C4A090" stroke-width="0.7"/>
+      <text x="38" y="96.5" font-family="'Jost', sans-serif" font-size="6.5" fill="#C4A090" letter-spacing="1.2" text-anchor="middle">ESTD</text>
+      <text x="162" y="96.5" font-family="'Jost', sans-serif" font-size="6.5" fill="#C4A090" letter-spacing="1" text-anchor="middle">2018</text>
+
+      <!-- Simplified face illustration -->
+      <ellipse cx="100" cy="89" rx="13" ry="16" stroke="#C4A090" stroke-width="0.9" opacity="0.75"/>
+      <!-- Eyes -->
+      <path d="M 93.5,86 Q 96,84 98,86" stroke="#C4A090" stroke-width="0.8" opacity="0.85"/>
+      <path d="M 102,86 Q 104,84 106.5,86" stroke="#C4A090" stroke-width="0.8" opacity="0.85"/>
+      <!-- Nose hint -->
+      <path d="M 100,89 L 99,92 Q 100,93 101,92" stroke="#C4A090" stroke-width="0.6" opacity="0.6"/>
+      <!-- Lips -->
+      <path d="M 97,94.5 Q 100,97 103,94.5" stroke="#C4A090" stroke-width="0.8" opacity="0.75"/>
+      <!-- Botanical: leaves upper right -->
+      <path d="M 107,74 Q 113,68 112,62 Q 107,65 107,74" stroke="#C4A090" stroke-width="0.8" fill="none" opacity="0.7"/>
+      <path d="M 103,71 Q 110,65 108,58 Q 103,62 103,71" stroke="#C4A090" stroke-width="0.7" fill="none" opacity="0.65"/>
+      <path d="M 99,70 Q 104,63 102,57 Q 98,61 99,70" stroke="#C4A090" stroke-width="0.7" fill="none" opacity="0.6"/>
+      <!-- Stem -->
+      <path d="M 99,70 Q 102,72 107,74" stroke="#C4A090" stroke-width="0.5" fill="none" opacity="0.5"/>
+      <!-- Small flower -->
+      <circle cx="113" cy="62" r="2.5" stroke="#C4A090" stroke-width="0.6" opacity="0.6"/>
+      <circle cx="109" cy="58" r="1.8" stroke="#C4A090" stroke-width="0.6" opacity="0.5"/>
+    </svg>
+
+    <h1 class="hero-title"><em>Gina's</em><br>Hair Boutique</h1>
+    <div class="hero-rule"></div>
+    <p class="hero-tagline">Bespoke Colour &nbsp;·&nbsp; Balayage &nbsp;·&nbsp; Kerasilk Treatments</p>
+
+    <a href="https://bookings.gettimely.com/ginashairboutique/bb/book" target="_blank" rel="noopener" class="btn-primary">
+      <span>Book Your Appointment</span>
+    </a>
+  </div>
+
+  <div class="scroll-cue">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+
+<!-- ── INTRO STRIP ── -->
+<div class="intro-strip">
+  <div class="intro-strip-item">Talbot Green, Wales</div>
+  <div class="intro-strip-dot"></div>
+  <div class="intro-strip-item">Est. 2018</div>
+  <div class="intro-strip-dot"></div>
+  <div class="intro-strip-item">Free Consultations</div>
+  <div class="intro-strip-dot"></div>
+  <div class="intro-strip-item">Kerasilk Stockist</div>
+</div>
+
+
+<!-- ── SERVICES ── -->
+<section id="services">
+  <div class="services-head au">
+    <p class="sec-label">What We Offer</p>
+    <h2 class="sec-title">Our Services</h2>
+  </div>
+
+  <div class="services-grid">
+    <div class="svc-card au" style="animation-delay:0.05s">
+      <div class="svc-line"></div>
+      <p class="svc-name">Balayage &amp; Highlights</p>
+      <p class="svc-desc">Seamless, sun-kissed colour painted by hand for a natural, dimensional finish that grows out beautifully — no harsh lines, just light.</p>
+      <a href="https://bookings.gettimely.com/ginashairboutique/bb/book" target="_blank" rel="noopener" class="svc-link">Book →</a>
+    </div>
+
+    <div class="svc-card au" style="animation-delay:0.12s">
+      <div class="svc-line"></div>
+      <p class="svc-name">Colour</p>
+      <p class="svc-desc">From root touch-ups to full transformations — bespoke colour tailored to your skin tone, lifestyle, and long-term hair goals.</p>
+      <a href="https://bookings.gettimely.com/ginashairboutique/bb/book" target="_blank" rel="noopener" class="svc-link">Book →</a>
+    </div>
+
+    <div class="svc-card au" style="animation-delay:0.19s">
+      <div class="svc-line"></div>
+      <p class="svc-name">Kerasilk Treatment</p>
+      <p class="svc-desc">Eliminate frizz for good. Our Kerasilk treatment forms a humidity-resistant barrier — keeping hair sleek and smooth in any weather.</p>
+      <a href="https://bookings.gettimely.com/ginashairboutique/bb/book" target="_blank" rel="noopener" class="svc-link">Book →</a>
+    </div>
+
+    <div class="svc-card au" style="animation-delay:0.26s">
+      <div class="svc-line"></div>
+      <p class="svc-name">Cut &amp; Finish</p>
+      <p class="svc-desc">Precision cuts and expert blow-dries that work with your hair's natural movement. Every cut is crafted to your face shape and texture.</p>
+      <a href="https://bookings.gettimely.com/ginashairboutique/bb/book" target="_blank" rel="noopener" class="svc-link">Book →</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-img-wrap au">
+      <div class="about-img-frame">
+        <img src="https://placehold.co/600x800/9B7A6E/F7F0E8?text=+" alt="Inside the boutique">
+      </div>
+      <div class="about-corner"></div>
+    </div>
+
+    <div class="about-text au" style="animation-delay:0.15s">
+      <p class="sec-label">Our Story</p>
+      <h2 class="sec-title">A boutique dedicated<br>to <em>beautiful hair</em></h2>
+      <div class="about-rule"></div>
+      <p class="about-body">
+        Founded in Talbot Green in 2018, Gina's Hair Boutique was built on a simple belief: every client deserves personalised attention, expert technique, and hair that makes them feel truly confident.
+      </p>
+      <p class="about-body">
+        From lived-in balayage and bespoke colour to transformative Kerasilk treatments, we take the time to understand your hair — and your life — before we reach for a brush.
+      </p>
+      <p class="about-body" style="margin-bottom:2rem;">
+        Pop in for a free consultation, give us a call, or send us a DM. We'd love to meet you.
+      </p>
+      <a href="https://bookings.gettimely.com/ginashairboutique/bb/book" target="_blank" rel="noopener" class="text-link">
+        Book a Free Consultation <span>→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── GALLERY ── -->
+<section id="gallery">
+  <div class="gallery-head">
+    <div class="au">
+      <p class="sec-label">Our Work</p>
+      <h2 class="sec-title">From the Chair</h2>
+    </div>
+    <a href="https://www.instagram.com/ginashairboutique/" target="_blank" rel="noopener" class="text-link au" style="animation-delay:0.1s">View more on Instagram →</a>
+  </div>
+
+  <div class="gallery-grid">
+    <div class="g-item au">
+      <img src="https://placehold.co/500x400/9B7A6E/F7F0E8?text=+" alt="Balayage result">
+    </div>
+    <div class="g-item g-tall au" style="animation-delay:0.1s">
+      <img src="https://placehold.co/500x680/7A5C52/F7F0E8?text=+" alt="Colour transformation">
+    </div>
+    <div class="g-item au" style="animation-delay:0.05s">
+      <img src="https://placehold.co/500x400/C4A090/F7F0E8?text=+" alt="Salon work">
+    </div>
+    <div class="g-item au" style="animation-delay:0.15s">
+      <img src="https://placehold.co/500x290/4A3830/C4A090?text=+" alt="Hair finish">
+    </div>
+    <div class="g-item au" style="animation-delay:0.2s">
+      <img src="https://placehold.co/500x290/9B7A6E/EDE3D6?text=+" alt="Colour work">
+    </div>
+  </div>
+</section>
+
+
+<!-- ── KERASILK ── -->
+<section id="kerasilk">
+  <div class="kerasilk-inner">
+
+    <div>
+      <p style="font-size:0.58rem;font-weight:400;letter-spacing:0.42em;text-transform:uppercase;color:var(--mauve-light);margin-bottom:0.6rem;" class="au">Featured Treatment</p>
+      <h2 class="kerasilk-title au" style="animation-delay:0.08s">
+        Eliminates<br><em>Frizz.</em><br>Any Weather.
+      </h2>
+      <div style="width:28px;height:1px;background:var(--mauve-light);margin-bottom:1.75rem;" class="au" style="animation-delay:0.12s"></div>
+      <p class="kerasilk-body au" style="animation-delay:0.16s">
+        The Kerasilk treatment forms a protective, humidity-resistant barrier around the hair cuticle — ensuring your hair stays sleek and manageable from the moment you walk out, in any weather that follows.
+      </p>
+      <p class="kerasilk-body au" style="animation-delay:0.2s">
+        Every treatment comes with a full-size Kerasilk shampoo and conditioner to maintain your results at home.
+      </p>
+
+      <div class="kerasilk-stats au" style="animation-delay:0.24s">
+        <div>
+          <p class="ks-stat-num">Frizz-Free</p>
+          <p class="ks-stat-label">Guaranteed Results</p>
+        </div>
+        <div class="ks-divider"></div>
+        <div>
+          <p class="ks-stat-num">Months</p>
+          <p class="ks-stat-label">Long-Lasting Smooth</p>
+        </div>
+      </div>
+
+      <a href="https://bookings.gettimely.com/ginashairboutique/bb/book" target="_blank" rel="noopener" class="btn-outline-light au" style="animation-delay:0.28s">
+        <span>Book Kerasilk Treatment</span>
+      </a>
+    </div>
+
+    <div class="kerasilk-img-wrap au" style="animation-delay:0.1s">
+      <div class="kerasilk-img-frame">
+        <img src="https://placehold.co/600x800/3A2E2A/9B7A6E?text=+" alt="Kerasilk treatment result">
+      </div>
+      <div class="ks-float-tag">
+        <p>Free consultation</p>
+        <p>DM · Call · Pop In</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ── INSTAGRAM ── -->
+<section id="instagram">
+  <div class="ig-head au">
+    <p class="sec-label">Follow Along</p>
+    <a href="https://www.instagram.com/ginashairboutique/" target="_blank" rel="noopener" class="ig-handle">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="2" width="20" height="20" rx="5"/>
+        <circle cx="12" cy="12" r="4"/>
+        <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/>
+      </svg>
+      @ginashairboutique
+    </a>
+    <p class="ig-follow-sub">Follow for daily inspiration &amp; salon updates</p>
+  </div>
+
+  <div class="ig-grid">
+    <a href="https://www.instagram.com/ginashairboutique/" target="_blank" rel="noopener" class="ig-cell">
+      <img src="https://placehold.co/300x300/9B7A6E/F7F0E8?text=+" alt="">
+      <div class="ig-hover">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="white" stroke="none"/></svg>
+      </div>
+    </a>
+    <a href="https://www.instagram.com/ginashairboutique/" target="_blank" rel="noopener" class="ig-cell">
+      <img src="https://placehold.co/300x300/C4A090/F7F0E8?text=+" alt="">
+      <div class="ig-hover">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="white" stroke="none"/></svg>
+      </div>
+    </a>
+    <a href="https://www.instagram.com/ginashairboutique/" target="_blank" rel="noopener" class="ig-cell">
+      <img src="https://placehold.co/300x300/7A5C52/EDE3D6?text=+" alt="">
+      <div class="ig-hover">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="white" stroke="none"/></svg>
+      </div>
+    </a>
+    <a href="https://www.instagram.com/ginashairboutique/" target="_blank" rel="noopener" class="ig-cell">
+      <img src="https://placehold.co/300x300/4A3830/C4A090?text=+" alt="">
+      <div class="ig-hover">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="white" stroke="none"/></svg>
+      </div>
+    </a>
+    <a href="https://www.instagram.com/ginashairboutique/" target="_blank" rel="noopener" class="ig-cell">
+      <img src="https://placehold.co/300x300/9B7A6E/EDE3D6?text=+" alt="">
+      <div class="ig-hover">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="white" stroke="none"/></svg>
+      </div>
+    </a>
+    <a href="https://www.instagram.com/ginashairboutique/" target="_blank" rel="noopener" class="ig-cell">
+      <img src="https://placehold.co/300x300/EDE3D6/9B7A6E?text=+" alt="">
+      <div class="ig-hover">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="white" stroke="none"/></svg>
+      </div>
+    </a>
+  </div>
+
+  <div class="ig-cta au">
+    <a href="https://www.instagram.com/ginashairboutique/" target="_blank" rel="noopener" class="btn-ig">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+      Follow @ginashairboutique
+    </a>
+  </div>
+</section>
+
+
+<!-- ── CONSULTATION BANNER ── -->
+<div class="consult-banner">
+  <div class="au">
+    <p class="sec-label">Ready to Begin?</p>
+    <h2 class="sec-title" style="margin-bottom:0.75rem;">Book a <em>free consultation</em></h2>
+    <p>DM us on Instagram, call the salon, or simply pop in. We'd love to chat about your hair and what's possible.</p>
+    <a href="https://bookings.gettimely.com/ginashairboutique/bb/book" target="_blank" rel="noopener" class="btn-dark">
+      Book Online Now
+    </a>
+  </div>
+</div>
+
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <p class="footer-brand-name">Gina's Hair Boutique</p>
+      <p class="footer-brand-est">Est. 2018</p>
+      <p class="footer-body">A bespoke hair salon in Talbot Green, offering expert colour, balayage, Kerasilk treatments, and precision cuts in a warm, boutique environment.</p>
+    </div>
+
+    <div>
+      <p class="footer-col-label">Visit Us</p>
+      <p class="footer-col-body" style="margin-bottom:1.5rem;">Talbot Green<br>Wales</p>
+      <p class="footer-col-label">Get In Touch</p>
+      <a href="https://www.instagram.com/ginashairboutique/" target="_blank" rel="noopener" class="footer-link">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+        DM on Instagram
+      </a>
+    </div>
+
+    <div>
+      <p class="footer-col-label">Book an Appointment</p>
+      <p class="footer-col-body" style="margin-bottom:0.25rem;">Free consultations available.</p>
+      <p class="footer-col-body" style="margin-bottom:0;">DM, call, or pop in to chat.</p>
+      <a href="https://bookings.gettimely.com/ginashairboutique/bb/book" target="_blank" rel="noopener" class="footer-book-btn">
+        Book Online
+      </a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Gina's Hair Boutique. All rights reserved.</p>
+    <div class="footer-socials">
+      <a href="https://www.instagram.com/ginashairboutique/" target="_blank" rel="noopener" class="footer-social-link">Instagram</a>
+      <a href="https://www.facebook.com/ginashairboutique" target="_blank" rel="noopener" class="footer-social-link">Facebook</a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+  // Nav scroll shadow
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 20);
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Scroll-reveal
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        revealObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.au').forEach(el => revealObs.observe(el));
+
+  // Hero bg parallax (subtle)
+  const heroBg = document.querySelector('.hero-bg');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (heroBg && y < window.innerHeight) {
+      heroBg.style.transform = `scale(1.04) translateY(${y * 0.18}px)`;
+    }
+  }, { passive: true });
+</script>
+
+</body>
+</html>
